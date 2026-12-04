@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STYLERACK · NEON TEAM — AW26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Ultra-Minimal Icon Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="StyleRack by Neon Team">
+        <svg class="nt-monogram" width="22" height="20" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 21V5L13 19V3"></path>
+          <path d="M13 12H26"></path>
+          <path d="M19.5 12V21"></path>
+          <line x1="2" y1="21" x2="26" y2="21"></line>
+        </svg>
+        <span class="brand-name">STYLERACK</span>
+        <span class="volt-dot" aria-hidden="true"></span>
+      </a>
+
+      <!-- Minimal Icon Controls -->
+      <div class="header-icons">
+        <div class="header-search-wrap" id="headerSearchWrap">
+          <input type="search" id="searchInput" class="header-search-input" placeholder="Search..." aria-label="Search garments">
+          <button type="button" class="icon-nav-btn" id="searchToggleBtn" aria-label="Search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="icon-nav-btn icon-nav-currency" id="currencyToggle" aria-label="Toggle currency" title="Switch INR / USD">
+          <span id="currencyLabel">₹</span>
+        </button>
+
+        <button type="button" class="icon-nav-btn" id="savedToggle" aria-label="Saved pieces" title="Saved">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="icon-badge is-hidden" id="savedCount">0</span>
+        </button>
+
+        <button type="button" class="icon-nav-btn bag-icon-btn" id="openBagBtn" aria-label="Open shopping bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="bag-count-num" id="headerBagCount">0</span>
+          <span class="bag-total-live" id="headerBagTotal">₹0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Nocturnal Editorial Campaign Hero -->
+    <section class="hero-campaign" aria-label="Autumn Winter 2026 Campaign">
+      <div class="hero-media">
+        <img src="assets/images/hero.jpg" alt="StyleRack by Neon Team AW26 Campaign" class="hero-img">
+        <div class="hero-scrim-dark" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="brand-kicker">
+            <span class="volt-square" aria-hidden="true"></span>
+            <span>NEON TEAM · AW26</span>
+          </div>
+          <h1 class="hero-title">STYLERACK</h1>
+          <div class="hero-actions">
+            <a href="#collection" class="btn btn-volt">Edition 01 ↓</a>
+            <button type="button" class="btn btn-dark-outline" id="inspectLeadBtn">SR-09 Hoodie</button>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <span class="mono-dim">12 ARCHIVAL PIECES · COIMBATORE</span>
+          <img src="assets/images/sri-eshwar-logo.png" alt="Sri Eshwar College of Engineering" class="crest-white crest-hero">
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Single-Line Filter & Sort Strip -->
+    <section class="toolbar-wrap" id="collection" aria-label="Filter collection">
+      <div class="toolbar">
+        <div class="filter-group" role="tablist" aria-label="Categories" id="categoryFilters">
+          <button type="button" class="filter-tab is-active" data-category="All" role="tab" aria-selected="true">All <span>12</span></button>
+          <button type="button" class="filter-tab" data-category="Neon Team" role="tab" aria-selected="false"><span class="volt-dot" aria-hidden="true"></span>Neon Team <span>4</span></button>
+          <button type="button" class="filter-tab" data-category="Outerwear" role="tab" aria-selected="false">Outerwear <span>3</span></button>
+          <button type="button" class="filter-tab" data-category="Knitwear" role="tab" aria-selected="false">Knitwear <span>3</span></button>
+          <button type="button" class="filter-tab" data-category="Tailoring" role="tab" aria-selected="false">Tailoring <span>3</span></button>
+          <button type="button" class="filter-tab" data-category="Essentials" role="tab" aria-selected="false">Essentials <span>3</span></button>
+          <button type="button" class="filter-tab" data-category="Saved" role="tab" aria-selected="false">Saved <span id="savedTabCount">0</span></button>
+        </div>
+
+        <div class="utility-group">
+          <select id="sortSelect" class="sort-select" aria-label="Sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price ↑</option>
+            <option value="price-desc">Price ↓</option>
+            <option value="name-asc">A – Z</option>
+          </select>
+
+          <div class="density-toggle" role="group" aria-label="Grid layout">
+            <button type="button" class="density-btn is-active" data-cols="4" aria-label="4 columns" aria-pressed="true">
+              <span class="grid-icon grid-4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </button>
+            <button type="button" class="density-btn" data-cols="2" aria-label="2 columns" aria-pressed="false">
+              <span class="grid-icon grid-2" aria-hidden="true"><i></i><i></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12-Piece Dark Gallery Showcase (<figure> & <figcaption>) -->
+    <section class="catalog-section" aria-label="Edition 01 Collection">
+      <div class="catalog-grid cols-4" id="catalogGrid"></div>
+
+      <div class="empty-catalog is-hidden" id="emptyCatalog">
+        <p class="empty-title">No pieces found.</p>
+        <button type="button" class="btn btn-dark-outline" id="emptyResetBtn">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Dark Official Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="brand-mark">
+          <svg class="nt-monogram" width="20" height="18" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M2 21V5L13 19V3"></path>
+            <path d="M13 12H26"></path>
+            <path d="M19.5 12V21"></path>
+            <line x1="2" y1="21" x2="26" y2="21"></line>
+          </svg>
+          <span class="brand-name">STYLERACK</span>
+          <span class="mono-dim">× NEON TEAM</span>
+        </div>
+        <img src="assets/images/sri-eshwar-logo.png" alt="Sri Eshwar College of Engineering" class="crest-white crest-footer">
+      </div>
+
+      <div class="woven-label-dark">
+        <div class="woven-top">
+          <span>STYLERACK × NEON TEAM</span>
+          <span class="mono-volt">ED. 01</span>
+        </div>
+        <div class="woven-bottom">
+          <span>COIMBATORE · SHADOWCODE 2026</span>
+          <span>SR-01–12</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Dark Shopping Bag Drawer -->
+  <div class="drawer-backdrop is-hidden" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title" id="drawerTitle">Bag</h2>
+        <p class="drawer-subtitle" id="drawerSubtitle">0 pieces</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeBagBtn" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p class="shipping-meter-text" id="shippingMeterText">Free express shipping above ₹20,000</p>
+      <div class="shipping-bar-track">
+        <div class="shipping-bar-fill" id="shippingBarFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="bagItemsContainer"></div>
+
+    <div class="bag-upsell is-hidden" id="bagUpsell">
+      <span class="upsell-label">PAIR WITH</span>
+      <div class="bag-upsell-grid" id="bagUpsellGrid"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <form class="promo-form" id="promoForm">
+        <input type="text" id="promoInput" class="promo-input" placeholder="Code: NEON15" aria-label="Promo code">
+        <button type="submit" class="promo-apply-btn">Apply</button>
+      </form>
+      <p class="promo-feedback is-hidden" id="promoFeedback"></p>
+
+      <dl class="cost-breakdown">
+        <div class="cost-row">
+          <dt>Subtotal</dt>
+          <dd id="summarySubtotal">₹0</dd>
+        </div>
+        <div class="cost-row is-hidden" id="discountRow">
+          <dt><span id="discountCodeLabel">NEON15</span> <button type="button" class="inline-remove-promo" id="removePromoBtn">✕</button></dt>
+          <dd class="mono-volt" id="summaryDiscount">−₹0</dd>
+        </div>
+        <div class="cost-row">
+          <dt>Shipping</dt>
+          <dd id="summaryShipping">₹0</dd>
+        </div>
+        <div class="cost-row">
+          <dt>GST (12%)</dt>
+          <dd id="summaryTax">₹0</dd>
+        </div>
+        <div class="cost-row cost-row-total">
+          <dt>Total</dt>
+          <dd id="summaryTotal">₹0</dd>
+        </div>
+      </dl>
+
+      <button type="button" class="btn btn-volt btn-full" id="checkoutBtn" disabled>Checkout</button>
+      <button type="button" class="clear-bag-btn is-hidden" id="clearBagBtn">Clear bag</button>
+    </div>
+  </aside>
+
+  <!-- Minimal Dark Quick-View Modal -->
+  <div class="modal-backdrop is-hidden" id="quickViewBackdrop" aria-hidden="true">
+    <div class="modal-dialog quick-view-dialog" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <button type="button" class="icon-close-btn modal-close" id="closeQuickViewBtn" aria-label="Close">✕</button>
+      <div class="qv-layout">
+        <div class="qv-media">
+          <img src="" alt="" id="qvImage">
+        </div>
+        <div class="qv-details">
+          <div class="qv-kicker">
+            <span id="qvSku">SR-09</span>
+            <span id="qvEditionTag" class="qv-volt-tag is-hidden">NEON TEAM</span>
+          </div>
+          <h2 class="qv-title" id="qvTitle">Garment</h2>
+          <p class="qv-price" id="qvPrice">₹0</p>
+
+          <div class="qv-tabs" role="tablist">
+            <button type="button" class="qv-tab is-active" id="qvTabDetails" role="tab" aria-selected="true">Specs</button>
+            <button type="button" class="qv-tab" id="qvTabSizeGuide" role="tab" aria-selected="false">Sizes</button>
+          </div>
+
+          <div id="qvPanelDetails">
+            <div class="qv-specs">
+              <div class="qv-spec-row"><span>Color</span><span id="qvColor"></span></div>
+              <div class="qv-spec-row"><span>Fabric</span><span id="qvFabric"></span></div>
+              <div class="qv-spec-row"><span>Cut</span><span id="qvFit"></span></div>
+              <div class="qv-spec-row"><span>Care</span><span id="qvCare"></span></div>
+            </div>
+          </div>
+
+          <div id="qvPanelSizeGuide" class="is-hidden">
+            <div class="size-guide-bar">
+              <span class="mono-dim">Tap row to select</span>
+              <button type="button" class="unit-toggle-btn" id="qvUnitToggle">CM / IN</button>
+            </div>
+            <table class="size-table">
+              <thead><tr><th>Size</th><th>Chest</th><th>Shldr</th><th>Len</th></tr></thead>
+              <tbody id="qvSizeTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="qv-size-grid" id="qvSizeGrid"></div>
+
+          <div class="qv-actions">
+            <button type="button" class="btn btn-volt btn-full" id="qvAddBtn">Add to Bag</button>
+            <button type="button" class="btn btn-dark-outline" id="qvSaveBtn" aria-label="Save">★</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Dark Order Receipt Modal -->
+  <div class="modal-backdrop is-hidden" id="checkoutBackdrop" aria-hidden="true">
+    <div class="modal-dialog receipt-dialog" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <button type="button" class="icon-close-btn modal-close" id="closeReceiptBtn" aria-label="Close">✕</button>
+      <div class="receipt-top">
+        <span class="mono-volt">RESERVED</span>
+        <img src="assets/images/sri-eshwar-logo.png" alt="Sri Eshwar College of Engineering" class="crest-white crest-xs">
+      </div>
+      <h2 class="receipt-title" id="receiptTitle">Order Confirmed.</h2>
+      <p class="receipt-ref"><strong id="receiptOrderId">SR-NT-2026-0000</strong> · <span id="receiptDate"></span></p>
+      <div class="receipt-items" id="receiptItems"></div>
+      <div class="receipt-totals" id="receiptTotals"></div>
+      <button type="button" class="btn btn-volt btn-full" id="receiptDoneBtn">Done</button>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
