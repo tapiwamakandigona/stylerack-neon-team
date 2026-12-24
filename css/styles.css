@@ -1155,3 +1155,11 @@ a {
   .catalog-grid.cols-4, .catalog-grid.cols-2, .bag-upsell-grid { grid-template-columns: 1fr; }
   .bag-total-live { display: none; }
 }
+
+@media(max-width:700px){ .hero-scrim-dark { background:linear-gradient(90deg,rgba(9,9,11,.82),rgba(9,9,11,.38)); } }
+@media (max-width:380px) {
+  .header-inner { padding-inline:8px; }
+  .header-icons,.brand-mark { gap:2px; }
+  .brand-name { font-size:12px; letter-spacing:.1em; }
+  .header-inner .nt-monogram { display:none; }
+}
